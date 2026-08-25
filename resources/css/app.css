@@ -1,0 +1,82 @@
+@import '@fontsource-variable/geist';
+@import 'tailwindcss';
+
+@theme {
+    --font-sans: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
+    --font-mono: 'Geist Mono', ui-monospace, monospace;
+
+    /* Surfaces — layered neutral (DESIGN.md) */
+    --color-bg: #101211;
+    --color-surface-0: #101419;
+    --color-surface-1: #1b1b1b;
+    --color-surface-2: #242424;
+    --color-surface-3: #2d2d2d;
+    --color-surface-container: #1d2025;
+    --color-surface-container-low: #191c21;
+    --color-surface-container-lowest: #0b0e13;
+    --color-surface-container-high: #272a30;
+    --color-surface-container-highest: #32353b;
+
+    /* Borders */
+    --color-subtle: #363636;
+    --color-strong: #4a4a4a;
+    --color-border-subtle: #363636;
+    --color-border-strong: #4a4a4a;
+
+    /* Brand & Primary */
+    --color-brand: #0f6cbd;
+    --color-brand-accent: #479ef5;
+    --color-brand-subtle: #0f6cbd26;
+    --color-primary: #a3c9ff;
+    --color-primary-container: #0f6cbd;
+    --color-on-primary: #00315c;
+    --color-on-primary-container: #e3ecff;
+
+    /* Text & On-Surface */
+    --color-text-primary: #e0e2e9;
+    --color-text-secondary: #c1c7d3;
+    --color-text-muted: #8b919d;
+    --color-on-surface: #e0e2e9;
+    --color-on-surface-variant: #c1c7d3;
+
+    /* Status semantics */
+    --color-status-planning: #999999;
+    --color-status-active: #479ef5;
+    --color-status-paused: #f5a623;
+    --color-status-completed: #107c10;
+    --color-status-critical: #d13438;
+
+    /* Spacing rhythm */
+    --spacing-sidebar: 240px;
+    --spacing-rail: 56px;
+    --spacing-appbar: 48px;
+
+    /* Hard shadow for overlays only */
+    --shadow-overlay: 0px 4px 0px 0px rgb(0 0 0 / 0.5);
+
+}
+
+@layer base {
+    body {
+        @apply bg-bg text-sm leading-5 text-text-primary;
+        font-feature-settings: 'ss01' on;
+    }
+
+    ::selection {
+        background-color: var(--color-brand);
+        color: #ffffff;
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--color-brand-accent);
+        outline-offset: 1px;
+    }
+}
+
+@utility mono-label {
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 12px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}

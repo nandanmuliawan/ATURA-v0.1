@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;family=Be+Vietnam+Pro:wght@100..900&amp;family=Noto+Sans:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "border-strong": "#4a4a4a",
+                        "on-tertiary-container": "#ffe7da",
+                        "outline-variant": "#414751",
+                        "surface-container-highest": "#32353b",
+                        "status-completed": "#107c10",
+                        "on-surface-variant": "#c1c7d3",
+                        "status-paused": "#f5a623",
+                        "on-secondary-fixed-variant": "#00497f",
+                        "secondary": "#a0c9ff",
+                        "on-tertiary-fixed-variant": "#723600",
+                        "primary": "#a3c9ff",
+                        "inverse-on-surface": "#2d3036",
+                        "on-background": "#e0e2e9",
+                        "status-active": "#479ef5",
+                        "surface-1": "#1b1b1b",
+                        "on-tertiary-fixed": "#311300",
+                        "on-primary": "#00315c",
+                        "surface-variant": "#32353b",
+                        "status-critical": "#d13438",
+                        "secondary-container": "#0077cb",
+                        "tertiary-container": "#a85300",
+                        "surface-container": "#1d2025",
+                        "primary-fixed-dim": "#a3c9ff",
+                        "primary-fixed": "#d3e3ff",
+                        "border-subtle": "#363636",
+                        "surface-tint": "#a3c9ff",
+                        "on-secondary": "#003259",
+                        "on-error-container": "#ffdad6",
+                        "surface-container-low": "#191c21",
+                        "tertiary": "#ffb786",
+                        "secondary-fixed": "#d2e4ff",
+                        "tertiary-fixed": "#ffdcc6",
+                        "inverse-surface": "#e0e2e9",
+                        "on-primary-fixed": "#001c39",
+                        "on-error": "#690005",
+                        "on-tertiary": "#502400",
+                        "inverse-primary": "#0060ab",
+                        "surface-container-high": "#272a30",
+                        "surface-dim": "#101419",
+                        "app-bg": "#101211",
+                        "surface-2": "#242424",
+                        "status-planning": "#999999",
+                        "error": "#ffb4ab",
+                        "secondary-fixed-dim": "#a0c9ff",
+                        "tertiary-fixed-dim": "#ffb786",
+                        "on-surface": "#e0e2e9",
+                        "error-container": "#93000a",
+                        "on-primary-fixed-variant": "#004883",
+                        "background": "#101419",
+                        "on-secondary-container": "#fdfcff",
+                        "surface-container-lowest": "#0b0e13",
+                        "outline": "#8b919d",
+                        "primary-container": "#0f6cbd",
+                        "surface": "#101419",
+                        "on-secondary-fixed": "#001c37",
+                        "on-primary-container": "#e3ecff",
+                        "surface-3": "#2d2d2d",
+                        "surface-bright": "#36393f"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "4px",
+                        "lg": "4px",
+                        "xl": "4px",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "subtitle": ["Geist"],
+                        "body": ["Geist"],
+                        "mono-label": ["Geist"],
+                        "caption": ["Geist"],
+                        "page-title": ["Geist"],
+                        "panel-title": ["Geist"],
+                        "body-strong": ["Geist"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Geist', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .workspace-card {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .workspace-card:hover {
+            background-color: #272a30;
+            border-color: #8b919d;
+        }
+        .workspace-card.active {
+            border-color: #0f6cbd;
+            background-color: #1d2025;
+            box-shadow: 0 0 0 1px #0f6cbd;
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        input, select {
+            border-radius: 4px !important;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col">
+<!-- Back to Main Header (Focused View) -->
+<header class="flex items-center px-6 py-4 border-b border-outline-variant bg-surface">
+<button class="flex items-center gap-2 text-on-surface-variant hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
+<span class="text-body-strong">Kembali</span>
+</button>
+<div class="ml-auto flex items-center gap-2">
+<div class="size-6 bg-primary-container flex items-center justify-center rounded">
+<svg class="text-white size-4" fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M24 4H6V17.3333V30.6667H24V44H42V30.6667V17.3333H24V4Z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+<span class="font-bold tracking-tight text-white">ATURA</span>
+</div>
+</header>
+<main class="flex-1 flex flex-col items-center justify-center p-6 sm:p-12">
+<div class="max-w-[960px] w-full flex flex-col gap-8">
+<!-- Welcome Header -->
+<div class="text-center md:text-left">
+<h1 class="text-page-title text-white mb-2">Pilih Workspace Anda</h1>
+<p class="text-on-surface-variant text-body">Pilih cara terbaik untuk mulai bekerja dengan ATURA. Pengaturan ini dapat diubah nanti.</p>
+</div>
+<!-- Workspace Selection -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<!-- Personal Option -->
+<button class="workspace-card group flex flex-col items-start p-6 bg-surface-container-low border border-outline-variant rounded-lg text-left cursor-pointer" id="personal-card" onclick="selectWorkspace('personal')">
+<div class="w-full h-40 mb-4 rounded-lg overflow-hidden border border-outline-variant group-hover:border-primary-container transition-colors bg-surface-container-highest">
+<img alt="Personal Workspace Illustration" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDNSRAOS7D18oZkcqjAHDFDVCl4s_Q72KsrG8peSfvptTKymCpyNLUl-UsnueIIOqpE5hC6I1yfsqjnBIiMxTvaV3wat3J_RGmdV8FHIeUlJ_ZjMZFIypzNvlltF3RZbDpT1kVtzYP11pShP7RJPp2aXp5uJG0W43zGf1gBQgZoHXVb1rNyUF7LAEJpKXB0Ny_jGRDYERcPp5hI0HDYiRtwYuI0iSpwk1wKu24ricfb__UiNYjmmsFi"/>
+</div>
+<h3 class="text-subtitle text-white">Personal Workspace</h3>
+<p class="text-caption text-on-surface-variant mt-1">Bekerja Sendiri. Fokus pada tugas pribadi dan navigasi yang disederhanakan.</p>
+</button>
+<!-- Team Option -->
+<button class="workspace-card group flex flex-col items-start p-6 bg-surface-container-low border border-outline-variant rounded-lg text-left cursor-pointer" id="team-card" onclick="selectWorkspace('team')">
+<div class="w-full h-40 mb-4 rounded-lg overflow-hidden border border-outline-variant group-hover:border-primary-container transition-colors bg-surface-container-highest">
+<img alt="Team Workspace Illustration" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAM3G7f0kU7mOJZSsPvULxEgV8H_ldzs-1mfXUKykgSgz987OMW0ZVOJUApz0rbv5ZIekKyjlB3ud6dXtpmr12RIji2DI5gVuSHFBkpSt3DbSsI5_FQrH9H76azjdUMuBH3gbDXydqkBpibNdOzVh8mBiMacCHIw0I2VmItWjXreOn6pv54EA_1hlMyTaLGKghLT_0fN16II-uy4bqG5-Y1GJj7PCvRSQ5bbRgj15pImx68ocfF7LO8"/>
+</div>
+<h3 class="text-subtitle text-white">Team Workspace</h3>
+<p class="text-caption text-on-surface-variant mt-1">Bekerja dengan Tim. Kolaborasi real-time, manajemen peran, dan delegasi tugas.</p>
+</button>
+</div>
+<!-- Dynamic Form Section (Hidden by default) -->
+<div class="hidden animate-fade-in space-y-6 pt-6 border-t border-outline-variant" id="team-form">
+<h2 class="text-panel-title text-white">Detail Team Workspace</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<!-- Left: Basic Info -->
+<div class="space-y-4">
+<div>
+<label class="block text-body-strong text-white mb-2">Nama Workspace</label>
+<input class="w-full bg-surface-container-highest border-outline-variant text-white focus:border-primary-container focus:ring-1 focus:ring-primary-container placeholder:text-on-surface-variant py-3 px-4 transition-all" placeholder="Contoh: Tim Pemasaran Kreatif" type="text"/>
+</div>
+<div class="relative group">
+<div class="absolute -inset-1 bg-gradient-to-r from-primary-container/20 to-transparent rounded-lg blur opacity-25 group-hover:opacity-50 transition duration-1000"></div>
+<div class="relative bg-surface-container-low border border-outline-variant p-4 rounded-lg">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded bg-status-active/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-status-active" data-icon="auto_awesome">auto_awesome</span>
+</div>
+<div>
+<p class="text-body-strong text-white">Saran Cerdas</p>
+<p class="text-caption text-on-surface-variant">Tim ini cocok untuk departemen Marketing atau Produk.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right: Invitations -->
+<div class="space-y-4">
+<label class="block text-body-strong text-white mb-2">Undang Anggota</label>
+<div class="flex flex-col gap-3">
+<div class="flex gap-2">
+<input class="flex-1 bg-surface-container-highest border-outline-variant text-white focus:border-primary-container focus:ring-1 focus:ring-primary-container placeholder:text-on-surface-variant py-2 px-3" placeholder="nama@perusahaan.com" type="email"/>
+<select class="bg-surface-container-highest border-outline-variant text-white text-sm focus:border-primary-container focus:ring-1 focus:ring-primary-container px-2">
+<option value="member">Member</option>
+<option value="admin">Admin</option>
+<option value="viewer">Viewer</option>
+</select>
+</div>
+<button class="flex items-center justify-center gap-2 text-on-surface-variant hover:text-white py-2 border border-dashed border-outline-variant rounded hover:border-outline transition-all">
+<span class="material-symbols-outlined text-sm" data-icon="add">add</span>
+<span class="text-caption">Tambah Anggota Lain</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Action -->
+<div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4">
+<p class="text-caption text-on-surface-variant text-center sm:text-left">
+                    Butuh bantuan? <a class="text-primary hover:underline" href="#">Pelajari lebih lanjut tentang Workspace</a>
+</p>
+<button class="w-full sm:w-auto bg-primary-container text-white px-10 py-3 rounded text-body-strong hover:bg-opacity-90 transition-all shadow-lg shadow-primary-container/10 disabled:opacity-50 disabled:cursor-not-allowed" id="cta-button">
+                    Buat Workspace
+                </button>
+</div>
+</div>
+</main>
+<!-- Visual Decoration / Atmospeheric Background -->
+<div class="fixed bottom-0 right-0 w-1/2 h-1/2 pointer-events-none -z-10 overflow-hidden">
+
+</div>
+<script>
+        let selectedType = null;
+
+        function selectWorkspace(type) {
+            selectedType = type;
+            
+            // UI Updates
+            const personalCard = document.getElementById('personal-card');
+            const teamCard = document.getElementById('team-card');
+            const teamForm = document.getElementById('team-form');
+            const ctaButton = document.getElementById('cta-button');
+
+            // Reset classes
+            personalCard.classList.remove('active');
+            teamCard.classList.remove('active');
+
+            if (type === 'personal') {
+                personalCard.classList.add('active');
+                teamForm.classList.add('hidden');
+                ctaButton.innerText = 'Lanjutkan ke Dashboard';
+            } else {
+                teamCard.classList.add('active');
+                teamForm.classList.remove('hidden');
+                ctaButton.innerText = 'Buat Workspace';
+                // Scroll to form smoothly
+                setTimeout(() => {
+                    teamForm.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }, 100);
+            }
+        }
+
+        // Micro-interactions for buttons
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('mousedown', () => {
+                btn.style.transform = 'scale(0.98)';
+            });
+            btn.addEventListener('mouseup', () => {
+                btn.style.transform = 'scale(1)';
+            });
+            btn.addEventListener('mouseleave', () => {
+                btn.style.transform = 'scale(1)';
+            });
+        });
+    </script>
+</body></html>

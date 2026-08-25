@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Create New Project - Project Pulse</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;family=Be+Vietnam+Pro:wght@100..900&amp;family=Noto+Sans:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-low": "#191c21",
+                        "secondary-fixed": "#d2e4ff",
+                        "error": "#ffb4ab",
+                        "primary-fixed": "#d3e3ff",
+                        "inverse-surface": "#e0e2e9",
+                        "outline": "#8b919d",
+                        "error-container": "#93000a",
+                        "inverse-primary": "#0060ab",
+                        "surface-1": "#1b1b1b",
+                        "on-tertiary-fixed": "#311300",
+                        "tertiary-fixed-dim": "#ffb786",
+                        "surface-container-highest": "#32353b",
+                        "primary-container": "#0f6cbd",
+                        "secondary": "#a0c9ff",
+                        "on-error-container": "#ffdad6",
+                        "surface-container-lowest": "#0b0e13",
+                        "on-primary-fixed": "#001c39",
+                        "on-primary": "#00315c",
+                        "border-strong": "#4a4a4a",
+                        "surface-3": "#2d2d2d",
+                        "surface-tint": "#a3c9ff",
+                        "primary": "#a3c9ff",
+                        "on-tertiary-container": "#ffe7da",
+                        "tertiary": "#ffb786",
+                        "tertiary-fixed": "#ffdcc6",
+                        "status-completed": "#107c10",
+                        "status-active": "#479ef5",
+                        "on-primary-container": "#e3ecff",
+                        "on-surface": "#e0e2e9",
+                        "on-error": "#690005",
+                        "primary-fixed-dim": "#a3c9ff",
+                        "inverse-on-surface": "#2d3036",
+                        "status-paused": "#f5a623",
+                        "surface-variant": "#32353b",
+                        "on-primary-fixed-variant": "#004883",
+                        "surface-dim": "#101419",
+                        "secondary-fixed-dim": "#a0c9ff",
+                        "tertiary-container": "#a85300",
+                        "on-tertiary-fixed-variant": "#723600",
+                        "status-planning": "#999999",
+                        "outline-variant": "#414751",
+                        "surface-container-high": "#272a30",
+                        "on-tertiary": "#502400",
+                        "on-secondary-fixed": "#001c37",
+                        "background": "#101419",
+                        "surface-bright": "#36393f",
+                        "status-critical": "#d13438",
+                        "border-subtle": "#363636",
+                        "on-surface-variant": "#c1c7d3",
+                        "surface-container": "#1d2025",
+                        "app-bg": "#101211",
+                        "secondary-container": "#0077cb",
+                        "on-secondary-fixed-variant": "#00497f",
+                        "surface-2": "#242424",
+                        "on-background": "#e0e2e9",
+                        "on-secondary": "#003259"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px",
+                        "sm": "0.125rem"
+                    },
+                    "spacing": {
+                        "xs": "2px",
+                        "md": "8px",
+                        "sm": "4px",
+                        "xl": "24px",
+                        "sidebar": "240px",
+                        "rail": "56px",
+                        "lg": "16px",
+                        "app-bar": "48px",
+                        "base": "4px"
+                    },
+                    "fontFamily": {
+                        "body": ["Geist"],
+                        "mono-label": ["Geist"],
+                        "body-strong": ["Geist"],
+                        "caption": ["Geist"],
+                        "panel-title": ["Geist"],
+                        "subtitle": ["Geist"],
+                        "page-title": ["Geist"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: "Geist", sans-serif; }
+        .glass-overlay { backdrop-filter: blur(8px); }
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #111a22; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #324e67; border-radius: 2px; }
+    </style>
+</head>
+<body class="bg-background text-on-surface overflow-hidden">
+<!-- Blurred Background (Original Page Content) -->
+<div class="relative flex h-screen w-full flex-col bg-[#111a22] overflow-hidden opacity-50 grayscale-[0.2]">
+<div class="layout-container flex h-full grow flex-col">
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-b-[#233748] px-10 py-3">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-4 text-white">
+<div class="size-4">
+<svg fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><path d="M24 4C25.7818 14.2173 33.7827 22.2182 44 24C33.7827 25.7818 25.7818 33.7827 24 44C22.2182 33.7827 14.2173 25.7818 4 24C14.2173 22.2182 22.2182 14.2173 24 4Z" fill="currentColor"></path></svg>
+</div>
+<h2 class="text-white text-lg font-bold leading-tight tracking-[-0.015em]">Project Pulse</h2>
+</div>
+</div>
+</header>
+<main class="flex flex-1 p-10 gap-10">
+<div class="flex-1">
+<h1 class="text-4xl font-black mb-6">Projects</h1>
+<div class="rounded-xl border border-[#324e67] bg-[#111a22] h-96"></div>
+</div>
+</main>
+</div>
+</div>
+<!-- Modal Overlay -->
+<div class="fixed inset-0 z-50 flex items-center justify-center p-4 glass-overlay bg-black/60" id="projectModal">
+<div class="bg-surface-container shadow-2xl border border-outline-variant w-full max-w-2xl max-h-[921px] flex flex-col overflow-hidden animate-in fade-in zoom-in duration-200">
+<!-- Header -->
+<div class="px-xl py-lg border-b border-outline-variant flex items-center justify-between bg-surface-container-high">
+<div class="flex items-center gap-3">
+<div class="text-primary" data-icon="folder_plus">
+<span class="material-symbols-outlined">stethoscope_arrow</span>
+</div>
+<h2 class="text-subtitle">Create New Project</h2>
+</div>
+<button class="text-on-surface-variant hover:text-white transition-colors" onclick="window.history.back()">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<!-- Scrollable Content -->
+<form class="flex-1 overflow-y-auto px-xl py-lg custom-scrollbar space-y-lg">
+<!-- Project Identity Section -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+<div class="flex flex-col gap-sm">
+<label class="text-mono-label uppercase text-on-surface-variant">Project Name</label>
+<input class="bg-surface-container-low border border-outline-variant rounded-sm px-md py-sm text-body focus:ring-1 focus:ring-primary focus:border-primary outline-none transition-all placeholder:text-outline" placeholder="e.g. Apollo Engine Redesign" type="text"/>
+</div>
+<div class="flex flex-col gap-sm">
+<label class="text-mono-label uppercase text-on-surface-variant">Project Code</label>
+<div class="relative">
+<input class="w-full bg-surface-container-low border border-outline-variant rounded-sm px-md py-sm text-body font-mono text-primary focus:ring-1 focus:ring-primary focus:border-primary outline-none transition-all" type="text" value="AE-2024"/>
+<span class="absolute right-3 top-2 text-outline text-xs">Suggested</span>
+</div>
+</div>
+</div>
+<!-- Description (Markdown) -->
+<div class="flex flex-col gap-sm">
+<div class="flex items-center justify-between">
+<label class="text-mono-label uppercase text-on-surface-variant">Description</label>
+<span class="text-[10px] text-outline flex items-center gap-1">
+<span class="material-symbols-outlined !text-xs">markdown</span> Markdown Supported
+                        </span>
+</div>
+<textarea class="bg-surface-container-low border border-outline-variant rounded-sm px-md py-sm text-body focus:ring-1 focus:ring-primary focus:border-primary outline-none transition-all placeholder:text-outline resize-none" placeholder="# Overview
+Describe your project goals here..." rows="4"></textarea>
+</div>
+<!-- Status & Lead Section -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+<div class="flex flex-col gap-sm">
+<label class="text-mono-label uppercase text-on-surface-variant">Status</label>
+<select class="bg-surface-container-low border border-outline-variant rounded-sm px-md py-sm text-body focus:ring-1 focus:ring-primary focus:border-primary outline-none appearance-none cursor-pointer">
+<option class="bg-surface-container-high" value="planning">⚪ Planning</option>
+<option class="bg-surface-container-high" selected="" value="active">🔵 Active</option>
+<option class="bg-surface-container-high" value="paused">🟠 Paused</option>
+</select>
+</div>
+<div class="flex flex-col gap-sm">
+<label class="text-mono-label uppercase text-on-surface-variant">Project Lead</label>
+<div class="flex items-center gap-2 bg-surface-container-low border border-outline-variant rounded-sm px-md py-1">
+<div class="size-6 rounded-full bg-cover bg-center border border-outline-variant" data-alt="A professional studio headshot of a software project manager with a friendly expression. They are set against a soft-focus office background with cool blue and slate grey tones, matching a professional enterprise dark-mode aesthetic. The lighting is crisp and cinematic, emphasizing authority and competence." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAl18TJsinosakohgN2KTsU5Byc75LIuOxJDlDK7N0i45v4I2e2c3aRowxDb13eWfJK7WpIjW615fvjDR6YtHsJCRSJtP1nIDFCuW5soSod9h0W8ntbnhpnwtUifIUkE3BFrguV4VRlTkB5W6RCM3FGhg4jycDGThYdicbdybDNcYz-4_drPYqibNXdKLX8pQR01lbPjwJJpi2y8OAXLYOGx8i2GAFRcQPXH8lPsIX1f_VWIl88fcTR')"></div>
+<input class="flex-1 bg-transparent border-none focus:ring-0 text-body p-0 placeholder:text-outline" placeholder="Search members..." type="text"/>
+<span class="material-symbols-outlined text-outline">search</span>
+</div>
+</div>
+</div>
+<!-- Timeline -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+<div class="flex flex-col gap-sm">
+<label class="text-mono-label uppercase text-on-surface-variant">Start Date</label>
+<input class="bg-surface-container-low border border-outline-variant rounded-sm px-md py-sm text-body focus:ring-1 focus:ring-primary focus:border-primary outline-none [color-scheme:dark]" type="date"/>
+</div>
+<div class="flex flex-col gap-sm">
+<label class="text-mono-label uppercase text-on-surface-variant">Target Date</label>
+<input class="bg-surface-container-low border border-outline-variant rounded-sm px-md py-sm text-body focus:ring-1 focus:ring-primary focus:border-primary outline-none [color-scheme:dark]" type="date"/>
+</div>
+</div>
+<!-- Appearance: Icon & Color -->
+<div class="flex flex-col gap-md p-lg bg-surface-container-highest/30 rounded-sm border border-outline-variant/30">
+<label class="text-mono-label uppercase text-on-surface-variant">Appearance</label>
+<div class="flex flex-wrap items-center gap-xl">
+<!-- Icon Selector -->
+<div class="flex flex-col gap-2">
+<span class="text-caption text-outline">Project Icon</span>
+<div class="flex gap-2">
+<button class="size-10 flex items-center justify-center bg-primary-container text-on-primary-container rounded-sm border border-primary" type="button">
+<span class="material-symbols-outlined">rocket_launch</span>
+</button>
+<button class="size-10 flex items-center justify-center bg-surface-container-low hover:bg-surface-3 transition-colors rounded-sm border border-outline-variant" type="button">
+<span class="material-symbols-outlined">database</span>
+</button>
+<button class="size-10 flex items-center justify-center bg-surface-container-low hover:bg-surface-3 transition-colors rounded-sm border border-outline-variant" type="button">
+<span class="material-symbols-outlined">auto_graph</span>
+</button>
+<button class="size-10 flex items-center justify-center bg-surface-container-low hover:bg-surface-3 transition-colors rounded-sm border border-outline-variant" type="button">
+<span class="material-symbols-outlined">more_horiz</span>
+</button>
+</div>
+</div>
+<!-- Color Swatches -->
+<div class="flex flex-col gap-2">
+<span class="text-caption text-outline">Theme Color</span>
+<div class="flex gap-2">
+<div class="size-6 rounded-full bg-primary cursor-pointer ring-2 ring-white/20 ring-offset-2 ring-offset-surface-container"></div>
+<div class="size-6 rounded-full bg-secondary cursor-pointer hover:scale-110 transition-transform"></div>
+<div class="size-6 rounded-full bg-tertiary cursor-pointer hover:scale-110 transition-transform"></div>
+<div class="size-6 rounded-full bg-status-active cursor-pointer hover:scale-110 transition-transform"></div>
+<div class="size-6 rounded-full bg-status-paused cursor-pointer hover:scale-110 transition-transform"></div>
+</div>
+</div>
+</div>
+</div>
+</form>
+<!-- Footer -->
+<div class="px-xl py-lg border-t border-outline-variant bg-surface-container-high flex items-center justify-end gap-md">
+<button class="px-xl py-sm rounded-sm text-body-strong text-on-surface hover:bg-surface-3 transition-colors" onclick="window.history.back()" type="button">
+                    Cancel
+                </button>
+<button class="px-xl py-sm rounded-sm bg-primary text-on-primary-fixed text-body-strong shadow-md hover:opacity-90 active:scale-95 transition-all" type="submit">
+                    Create Project
+                </button>
+</div>
+</div>
+</div>
+<!-- Atmospheric background animation -->
+<div class="fixed inset-0 pointer-events-none -z-10 overflow-hidden">
+<webgl-shader class="absolute inset-0 w-full h-full opacity-10" src="{{DATA:ANIMATION:ANIMATION_1}}"></webgl-shader>
+</div>
+<script>
+        // Simple interactivity for the lead selector
+        document.querySelector('form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const btn = e.target.querySelector('button[type="submit"]');
+            btn.innerHTML = '<span class="material-symbols-outlined animate-spin !text-lg">progress_activity</span>';
+            setTimeout(() => {
+                btn.innerHTML = 'Created!';
+                btn.classList.replace('bg-primary', 'bg-status-completed');
+            }, 1000);
+        });
+
+        // Close modal on escape key
+        window.addEventListener('keydown', (e) => {
+            if(e.key === 'Escape') {
+                // Logic to exit or go back
+                console.log('Close modal');
+            }
+        });
+    </script>
+</body></html>

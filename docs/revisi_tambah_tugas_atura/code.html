@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Tugas Saya - Detail Panel</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-1": "#1b1b1b",
+                        "primary-container": "#0f6cbd",
+                        "surface-3": "#2d2d2d",
+                        "border-subtle": "#363636",
+                        "on-surface-variant": "#c1c7d3",
+                        "surface-container-highest": "#32353b",
+                        "on-tertiary": "#502400",
+                        "on-secondary-fixed-variant": "#00497f",
+                        "on-surface": "#e0e2e9",
+                        "on-primary": "#00315c",
+                        "inverse-primary": "#0060ab",
+                        "on-primary-fixed": "#001c39",
+                        "tertiary-container": "#a85300",
+                        "on-primary-fixed-variant": "#004883",
+                        "error": "#ffb4ab",
+                        "background": "#101419",
+                        "tertiary": "#ffb786",
+                        "status-critical": "#d13438",
+                        "primary-fixed": "#d3e3ff",
+                        "secondary-container": "#0077cb",
+                        "surface-container-lowest": "#0b0e13",
+                        "on-secondary-container": "#fdfcff",
+                        "outline-variant": "#414751",
+                        "status-paused": "#f5a623",
+                        "tertiary-fixed": "#ffdcc6",
+                        "secondary-fixed-dim": "#a0c9ff",
+                        "secondary": "#a0c9ff",
+                        "surface-variant": "#32353b",
+                        "status-planning": "#999999",
+                        "border-strong": "#4a4a4a",
+                        "on-secondary": "#003259",
+                        "surface-2": "#242424",
+                        "surface-container-low": "#191c21",
+                        "on-tertiary-container": "#ffe7da",
+                        "surface-dim": "#101419",
+                        "primary": "#a3c9ff",
+                        "surface-bright": "#36393f",
+                        "status-active": "#479ef5",
+                        "on-error": "#690005",
+                        "surface": "#101419",
+                        "on-tertiary-fixed": "#311300",
+                        "tertiary-fixed-dim": "#ffb786",
+                        "surface-tint": "#a3c9ff",
+                        "error-container": "#93000a",
+                        "on-error-container": "#ffdad6",
+                        "status-completed": "#107c10",
+                        "app-bg": "#101211",
+                        "on-tertiary-fixed-variant": "#723600",
+                        "inverse-surface": "#e0e2e9",
+                        "primary-fixed-dim": "#a3c9ff",
+                        "surface-container": "#1d2025",
+                        "on-primary-container": "#e3ecff",
+                        "on-secondary-fixed": "#001c37",
+                        "outline": "#8b919d",
+                        "surface-container-high": "#272a30",
+                        "secondary-fixed": "#d2e4ff",
+                        "on-background": "#e0e2e9",
+                        "inverse-on-surface": "#2d3036"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px",
+                        "sm": "4px"
+                    },
+                    "spacing": {
+                        "base": "4px",
+                        "rail": "56px",
+                        "lg": "16px",
+                        "xs": "2px",
+                        "md": "8px",
+                        "sm": "4px",
+                        "sidebar": "240px",
+                        "app-bar": "48px",
+                        "xl": "24px"
+                    },
+                    "fontFamily": {
+                        "subtitle": ["Geist"],
+                        "page-title": ["Geist"],
+                        "caption": ["Geist"],
+                        "body": ["Geist"],
+                        "panel-title": ["Geist"],
+                        "mono-label": ["Geist"],
+                        "body-strong": ["Geist"]
+                    },
+                    "fontSize": {
+                        "body": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "mono-label": ["11px", {"lineHeight": "12px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "page-title": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                        "panel-title": ["20px", {"lineHeight": "26px", "fontWeight": "600"}],
+                        "caption": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                        "subtitle": ["16px", {"lineHeight": "22px", "fontWeight": "600"}],
+                        "body-strong": ["14px", {"lineHeight": "20px", "fontWeight": "600"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #101419;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #32353b;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #414751;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body">
+<!-- Main Layout Container -->
+<div class="flex h-screen w-full overflow-hidden">
+<!-- Background Decoration (Shader) -->
+<div class="fixed inset-0 z-0 pointer-events-none opacity-20">
+
+</div>
+<!-- Left Content (Main List View Simulation) -->
+<div class="flex-1 flex flex-col relative z-10 overflow-y-auto">
+<!-- Header (Shared) -->
+<header class="flex items-center justify-between whitespace-nowrap border-b-2 border-solid border-border-subtle px-10 py-3 bg-surface-1 sticky top-0">
+<div class="flex items-center gap-4 text-on-background">
+<div class="size-6 text-primary">
+<svg fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path d="M24 45.8096C19.6865 45.8096 15.4698 44.5305 11.8832 42.134C8.29667 39.7376 5.50128 36.3314 3.85056 32.3462C2.19985 28.361 1.76794 23.9758 2.60947 19.7452C3.451 15.5145 5.52816 11.6284 8.57829 8.5783C11.6284 5.52817 15.5145 3.45101 19.7452 2.60948C23.9758 1.76795 28.361 2.19986 32.3462 3.85057C36.3314 5.50129 39.7376 8.29668 42.134 11.8833C44.5305 15.4698 45.8096 19.6865 45.8096 24L24 24L24 45.8096Z" fill="currentColor"></path>
+</svg>
+</div>
+<h2 class="text-on-background font-page-title text-page-title">Tugas Saya</h2>
+</div>
+<div class="flex gap-2">
+<button class="bg-surface-2 hover:bg-surface-3 transition-colors border-2 border-border-strong rounded-sm px-4 py-2 font-body-strong text-body-strong">Semua Tugas</button>
+<button class="bg-primary-container text-on-primary-container border-2 border-primary-container rounded-sm px-4 py-2 font-body-strong text-body-strong flex items-center gap-2">
+<span class="material-symbols-outlined !text-[18px]">add</span> Tambah
+                    </button>
+</div>
+</header>
+<!-- Background Mock List Content -->
+<main class="p-10 space-y-4 opacity-50 filter blur-sm pointer-events-none">
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+<div class="h-40 bg-surface-1 rounded-sm border-2 border-border-subtle p-4 flex flex-col justify-between">
+<div>
+<span class="bg-status-active/10 text-status-active text-caption font-mono-label px-2 py-1 rounded-sm">Active</span>
+<h3 class="font-body-strong text-body-strong mt-2">Sinkronisasi Database Core</h3>
+</div>
+<div class="flex justify-between items-center">
+<div class="flex -space-x-2">
+<div class="w-6 h-6 rounded-full border border-surface bg-surface-3"></div>
+<div class="w-6 h-6 rounded-full border border-surface bg-surface-variant"></div>
+</div>
+<span class="text-caption font-caption text-on-surface-variant">Besok</span>
+</div>
+</div>
+<div class="h-40 bg-surface-1 rounded-sm border-2 border-border-subtle p-4 flex flex-col justify-between opacity-50">
+<div>
+<span class="bg-status-completed/10 text-status-completed text-caption font-mono-label px-2 py-1 rounded-sm">Completed</span>
+<h3 class="font-body-strong text-body-strong mt-2">Refactor Landing Page</h3>
+</div>
+</div>
+<div class="h-40 bg-surface-1 rounded-sm border-2 border-border-subtle p-4 flex flex-col justify-between">
+<div>
+<span class="bg-status-critical/10 text-status-critical text-caption font-mono-label px-2 py-1 rounded-sm">Critical</span>
+<h3 class="font-body-strong text-body-strong mt-2">Bug: Auth Token Expired</h3>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- RIGHT DETAIL PANEL: Create New Task -->
+<aside class="w-[500px] h-full bg-surface-1 border-l-2 border-border-strong shadow-[0px_4px_0px_0px_rgba(0,0,0,0.5)] relative z-20 flex flex-col">
+<!-- Header Pane -->
+<div class="p-lg border-b-2 border-border-subtle bg-surface-container-highest flex justify-between items-center">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-primary text-[24px]">add_box</span>
+<h1 class="font-panel-title text-panel-title text-on-background">Buat Tugas Baru</h1>
+</div>
+<button class="text-on-surface-variant hover:text-on-surface hover:bg-surface-3 transition-all rounded-sm p-xs flex items-center justify-center" title="Tutup">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<!-- Content Area -->
+<div class="flex-1 overflow-y-auto p-xl flex flex-col gap-xl">
+<!-- Structural Section: Detail -->
+<div class="flex flex-col gap-lg border-l-2 border-border-subtle pl-md relative">
+<!-- Section Marker -->
+<div class="absolute -left-[10px] top-0 bg-surface-1 p-sm text-border-strong">
+<span class="material-symbols-outlined text-[16px]">assignment</span>
+</div>
+<!-- Judul Tugas -->
+<div class="flex flex-col gap-sm">
+<label class="font-mono-label text-mono-label text-on-surface-variant uppercase tracking-wider">Judul Tugas</label>
+<input class="w-full bg-surface-container-high border-2 border-border-strong rounded-sm px-md py-sm font-body text-body text-on-background focus:outline-none focus:border-primary transition-colors placeholder:text-on-surface-variant/70" placeholder="Masukkan judul tugas..." type="text"/>
+</div>
+<div class="grid grid-cols-2 gap-lg">
+<!-- Tipe Tugas -->
+<div class="flex flex-col gap-sm">
+<label class="font-mono-label text-mono-label text-on-surface-variant uppercase tracking-wider">Tipe Tugas</label>
+<div class="relative">
+<select class="appearance-none w-full bg-surface-container-high border-2 border-border-strong rounded-sm pl-md pr-xl py-sm font-body text-body text-on-background focus:outline-none focus:border-primary transition-colors cursor-pointer">
+<option class="bg-surface-1 text-on-background">Feature</option>
+<option class="bg-surface-1 text-on-background">Bug</option>
+<option class="bg-surface-1 text-on-background">Improvement</option>
+<option class="bg-surface-1 text-on-background">Research</option>
+</select>
+<span class="material-symbols-outlined absolute right-md top-1/2 -translate-y-1/2 pointer-events-none text-on-surface-variant text-[20px]">expand_more</span>
+</div>
+</div>
+<!-- Prioritas -->
+<div class="flex flex-col gap-sm">
+<label class="font-mono-label text-mono-label text-on-surface-variant uppercase tracking-wider">Prioritas</label>
+<div class="flex bg-surface-container-high rounded-sm border-2 border-border-strong overflow-hidden">
+<button class="flex-1 py-sm font-body text-body text-on-surface hover:bg-surface-3 transition-colors border-r-2 border-border-strong">Low</button>
+<button class="flex-1 py-sm font-body text-body bg-surface-3 text-on-surface border-r-2 border-border-strong">Medium</button>
+<button class="flex-1 py-sm font-body text-body text-on-surface hover:bg-surface-3 transition-colors">High</button>
+</div>
+</div>
+</div>
+<!-- Assignee & Status -->
+<div class="grid grid-cols-2 gap-lg">
+<div class="flex flex-col gap-sm">
+<label class="font-mono-label text-mono-label text-on-surface-variant uppercase tracking-wider">Assignee</label>
+<div class="relative flex items-center bg-surface-2 border-2 border-border-strong rounded-sm focus-within:border-primary transition-colors pr-sm">
+<div class="absolute left-sm w-6 h-6 bg-surface-3 rounded-sm border border-border-subtle overflow-hidden flex items-center justify-center">
+<img class="w-full h-full object-cover" data-alt="Assignee Avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAyiDMSEAnCUa1IjnHZWwh6-Xbbf0xWULqhsyYSRkPqZhajIbSf4gKHXO4n3xr8gU_KufFWHGbeu6_3e2xTJAbLIjQlrcRMNYbGdoN7eUqPAe6q_VIz4mLwVbhS2CziEQXbeR4XL_fmV-4nItP8IPrVtURIOoNJFPNjS76OxgXRPmqmdZEHZw0FVJoIaMTFDcoN3FcEfnwQyUjSdXrrmdVGuNX8viQ3kGjOWCaPjp7cCyFB1_qnZkAq"/>
+</div>
+<input class="w-full bg-transparent pl-xl py-sm font-body text-body text-on-background focus:outline-none placeholder:text-on-surface-variant/70" placeholder="Pilih Assignee..." type="text"/>
+<span class="material-symbols-outlined text-on-surface-variant hover:text-on-surface cursor-pointer text-[18px]">search</span>
+</div>
+</div>
+<div class="flex flex-col gap-sm">
+<label class="font-mono-label text-mono-label text-on-surface-variant uppercase tracking-wider">Status</label>
+<div class="relative">
+<select class="appearance-none w-full bg-surface-container-high border-2 border-border-strong rounded-sm pl-md pr-xl py-sm font-body text-body text-on-background focus:outline-none focus:border-primary transition-colors cursor-pointer">
+<option class="bg-surface-1 text-on-background">Backlog</option>
+<option class="bg-surface-1 text-on-background">To Do</option>
+<option class="bg-surface-1 text-on-background">In Progress</option>
+<option class="bg-surface-1 text-on-background">Done</option>
+</select>
+<span class="material-symbols-outlined absolute right-md top-1/2 -translate-y-1/2 pointer-events-none text-on-surface-variant text-[20px]">expand_more</span>
+</div>
+</div>
+</div>
+<!-- Dates -->
+<div class="grid grid-cols-2 gap-lg">
+<div class="flex flex-col gap-sm">
+<label class="font-mono-label text-mono-label text-on-surface-variant uppercase tracking-wider">Mulai</label>
+<div class="relative">
+<input class="w-full bg-surface-container-high border-2 border-border-strong rounded-sm px-md py-sm font-body text-body text-on-background focus:outline-none focus:border-primary transition-colors [color-scheme:dark] [&amp;::-webkit-calendar-picker-indicator]:opacity-50 [&amp;::-webkit-calendar-picker-indicator]:hover:opacity-100" type="date"/>
+</div>
+</div>
+<div class="flex flex-col gap-sm">
+<label class="font-mono-label text-mono-label text-on-surface-variant uppercase tracking-wider">Tenggat Waktu</label>
+<div class="relative">
+<input class="w-full bg-surface-container-high border-2 border-border-strong rounded-sm px-md py-sm font-body text-body text-on-background focus:outline-none focus:border-primary transition-colors [color-scheme:dark] [&amp;::-webkit-calendar-picker-indicator]:opacity-50 [&amp;::-webkit-calendar-picker-indicator]:hover:opacity-100" type="date"/>
+</div>
+</div>
+</div>
+</div>
+<!-- Structural Divider -->
+<hr class="border-t-2 border-border-subtle my-sm"/>
+<!-- Structural Section: Description -->
+<div class="flex flex-col gap-lg border-l-2 border-border-subtle pl-md relative">
+<!-- Section Marker -->
+<div class="absolute -left-[10px] top-0 bg-surface-1 p-sm text-border-strong">
+<span class="material-symbols-outlined text-[16px]">description</span>
+</div>
+<!-- Description -->
+<div class="flex flex-col gap-sm">
+<div class="flex justify-between items-end">
+<label class="font-mono-label text-mono-label text-on-surface-variant uppercase tracking-wider">Deskripsi</label>
+<div class="flex gap-xs bg-surface-3 p-xs border-2 border-border-subtle rounded-sm">
+<button class="p-xs text-on-surface hover:bg-surface-2 rounded-sm transition-colors" title="Bold"><span class="material-symbols-outlined text-[14px]">format_bold</span></button>
+<button class="p-xs text-on-surface hover:bg-surface-2 rounded-sm transition-colors" title="Italic"><span class="material-symbols-outlined text-[14px]">format_italic</span></button>
+<button class="p-xs text-on-surface hover:bg-surface-2 rounded-sm transition-colors" title="List"><span class="material-symbols-outlined text-[14px]">format_list_bulleted</span></button>
+<button class="p-xs text-on-surface hover:bg-surface-2 rounded-sm transition-colors" title="Code"><span class="material-symbols-outlined text-[14px]">code</span></button>
+</div>
+</div>
+<textarea class="bg-surface-container-high border-2 border-border-strong rounded-sm px-md py-sm font-body text-body text-on-background focus:outline-none focus:border-primary transition-colors resize-y font-mono min-h-[120px] placeholder:text-on-surface-variant/70" placeholder="Jelaskan detail tugas di sini..." rows="4"></textarea>
+<div class="text-right text-caption font-caption text-on-surface-variant mt-xs">Markdown Enabled</div>
+</div>
+<!-- Acceptance Criteria -->
+<div class="flex flex-col gap-sm">
+<div class="flex justify-between items-center">
+<label class="font-mono-label text-mono-label text-on-surface-variant uppercase tracking-wider">Kriteria Penerimaan</label>
+<button class="text-primary font-body-strong text-body-strong hover:underline flex items-center gap-xs">
+<span class="material-symbols-outlined text-[16px]">add</span> Tambah Item
+                        </button>
+</div>
+<div class="flex flex-col gap-sm">
+<div class="flex items-center gap-md bg-surface-container-high px-md py-sm border-2 border-border-strong rounded-sm group">
+<input class="w-4 h-4 rounded-sm bg-surface-1 border-2 border-border-strong checked:bg-primary checked:border-primary focus:ring-0 transition-colors" type="checkbox"/>
+<input class="bg-transparent border-none focus:ring-0 p-0 font-body text-body text-on-background flex-1 focus:outline-none" type="text" value="Endpoint API tersertifikasi"/>
+<button class="opacity-0 group-hover:opacity-100 text-on-surface-variant hover:text-error transition-colors">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+<div class="flex items-center gap-md bg-surface-container-high px-md py-sm border-2 border-border-strong rounded-sm group">
+<input class="w-4 h-4 rounded-sm bg-surface-1 border-2 border-border-strong checked:bg-primary checked:border-primary focus:ring-0 transition-colors" type="checkbox"/>
+<input class="bg-transparent border-none focus:ring-0 p-0 font-body text-body text-on-background flex-1 focus:outline-none placeholder:text-on-surface-variant/70" placeholder="Kriteria baru..." type="text"/>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Actions -->
+<div class="p-lg border-t-2 border-border-subtle bg-surface-container flex items-center justify-between">
+<button class="font-body-strong text-body-strong px-lg py-sm rounded-sm bg-transparent border-2 border-border-strong text-on-surface hover:bg-surface-3 transition-colors active:translate-y-[1px]">Batal</button>
+<button class="font-body-strong text-body-strong px-lg py-sm rounded-sm bg-primary-container border-2 border-primary-container text-on-primary-container hover:brightness-110 transition-all flex items-center gap-sm active:translate-y-[1px] shadow-lg">
+<span class="material-symbols-outlined text-[18px]">save</span>
+                    Simpan Tugas
+                </button>
+</div>
+</aside>
+</div>
+<!-- Small Decorative Animation for Interaction Feedback -->
+<div class="fixed bottom-6 right-[500px] z-50 pointer-events-none">
+
+</div>
+</body></html>
